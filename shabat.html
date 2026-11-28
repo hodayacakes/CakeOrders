@@ -355,25 +355,7 @@
     let SHABBAT_MENU = [];
     let cart = {};
 
-function loadMenuFromGoogle() {
-        const list = document.getElementById('menuList');
-        fetch(GOOGLE_SCRIPT_URL)
-            .then(function(response) {
-                return response.text();
-            })
-            .then(function(text) {
-                // מנקה עטיפת callback אם נשארה בקוד של גוגל
-                const cleanJson = text.replace(/^[^(]*\(/, '').replace(/\);?$/, '');
-                SHABBAT_MENU = JSON.parse(cleanJson);
-                renderMenu();
-            })
-            .catch(function(error) {
-                list.innerHTML = '<div class="loading-text" style="color:#d65a62;">שגיאה בטעינה: ' + error.message + '</div>';
-            });
-    }
 
-
-/*
     function handleGoogleMenuData(data) {
         SHABBAT_MENU = data;
         renderMenu();
@@ -388,28 +370,11 @@ function loadMenuFromGoogle() {
         script.src = GOOGLE_SCRIPT_URL + '?callback=handleGoogleMenuData&t=' + Date.now();
         script.onerror = function() {
             document.getElementById('menuList').innerHTML = 
-                '<div class="loading-text" style="color:#d65a62;">שגיאה בחיבור לגוגל. ודאו שפרסמתם גרסה חדשה.</div>';
+                '<div class="loading-text" style="color:#d65a62;">שגיאה בטעינה מגוגל. ודאו שפרסמתם New version.</div>';
         };
         document.body.appendChild(script);
     }
 
-
-   
-    async function loadMenuFromGoogle() {
-        const list = document.getElementById('menuList');
-        try {
-            const response = await fetch(GOOGLE_SCRIPT_URL, {
-                method: 'GET',
-                redirect: 'follow'
-            });
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            SHABBAT_MENU = await response.json();
-            renderMenu();
-        } catch (error) {
-            list.innerHTML = '<div class="loading-text" style="color:#d65a62;">שגיאה בטעינת התפריט: ' + error.message + '</div>';
-        }
-    }
-*/
 
 
     function renderMenu() {
@@ -591,8 +556,9 @@ function loadMenuFromGoogle() {
 
         const encodedText = encodeURIComponent(text.trim());
         const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if (isMobile) window.location.href = 'whatsapp://send?phone=' + MY_PHONE + '&text=' + encodedText;
+               if (isMobile) window.location.href = 'whatsapp://send?phone=' + MY_PHONE + '&text=' + encodedText;
         else window.open('https://wa.me' + MY_PHONE + '?text=' + encodedText, '_blank');
+
 
         btn.disabled = false;
         btn.textContent = 'שליחת הזמנת שבת בוואטסאפ 📲';
