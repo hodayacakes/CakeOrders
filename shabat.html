@@ -352,28 +352,25 @@
     const MY_PHONE = '972546686383';
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6GaHDahh5mXtnuSixNCtO3kBZjg5UW_fplv_0uANzJAEV1--1S4d6u6KUM3Scka72/exec';
 
+
     let SHABBAT_MENU = [];
     let cart = {};
 
-
-    function handleGoogleMenuData(data) {
-        SHABBAT_MENU = data;
-        renderMenu();
+    async function loadMenuFromGoogle() {
+        const list = document.getElementById('menuList');
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'GET',
+                redirect: 'follow'
+            });
+            const text = await response.text();
+            SHABBAT_MENU = JSON.parse(text);
+            renderMenu();
+        } catch (error) {
+            list.innerHTML = '<div class="loading-text" style="color:#d65a62;">שגיאה בטעינה: ' + error.message + '</div>';
+        }
     }
 
-    function loadMenuFromGoogle() {
-        const oldScript = document.getElementById('googleJsonpScript');
-        if (oldScript) oldScript.remove();
-
-        const script = document.createElement('script');
-        script.id = 'googleJsonpScript';
-        script.src = GOOGLE_SCRIPT_URL + '?callback=handleGoogleMenuData&t=' + Date.now();
-        script.onerror = function() {
-            document.getElementById('menuList').innerHTML = 
-                '<div class="loading-text" style="color:#d65a62;">שגיאה בטעינה מגוגל. ודאו שפרסמתם New version.</div>';
-        };
-        document.body.appendChild(script);
-    }
 
 
 
