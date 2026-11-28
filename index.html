@@ -7,9 +7,9 @@
 
     <!-- תגיות תצוגה מקדימה מעוצבת לוואטסאפ ורשתות חברתיות -->
     <meta property="og:title" content="העוגות של הודיה 🧁 | הזמנת עוגות מעוצבות" />
-    <meta property="og:description" content="איזו עוגה הייתם רוצים להזמין? בחרו עוגה, מאפיינים ועיצוב אישי ושלחו אליי בקליק!" />
-    <meta property="og:image" content="https://hodayacakes.github.io/CakeOrders//logo.png" />
-    <meta property="og:url" content="https://hodayacakes.github.io/CakeOrders/" />
+    <meta property="og:description" content="איזו עוגה הייתם רוצים להזמין? בחרו עוגה מהקטלוג, מאפיינים ועיצוב אישי ושלחו אליי בקליק!" />
+    <meta property="og:image" content="https://github.io" />
+    <meta property="og:url" content="https://github.io" />
     <meta property="og:type" content="website" />
 
     <style>
@@ -29,7 +29,7 @@
             border-radius: 16px;
             box-shadow: 0 4px 15px rgba(217, 174, 162, 0.2);
             width: 100%;
-            max-width: 450px;
+            max-width: 480px;
             position: relative;
         }
         .brand-header {
@@ -87,35 +87,179 @@
             resize: vertical;
             min-height: 70px;
         }
-        .cake-info-badge {
+              .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 4px;
+        }
+
+          /* .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 8px;
+            max-height: 580px; /* מציג כ-2.5 שורות בגלילה */
+            overflow-y: auto;
+            background-color: #fdf9f8;
+            border: 1.5px solid #eedcd7;
+            border-radius: 14px;
+            -webkit-overflow-scrolling: touch;
+        }*/
+        .catalog-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+        .catalog-grid::-webkit-scrollbar-thumb {
+            background-color: #d9aea2;
+            border-radius: 10px;
+        }
+        .cake-card {
+            background: white;
+            border: 2px solid #eedcd7;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .cake-img-wrapper {
+            width: 100%;
+            aspect-ratio: 1 / 1; /* הופך את אזור התמונה לריבוע מושלם וגדול */
+            background-color: #fdf6f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative; /* קריטי! מחזיק את תגית הדגמים בתוך התמונה */
+        }
+        .cake-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* בריבוע 1:1 תמונות טלפון כמעט ולא נחתכות */
+            object-position: center; /* ממרכז את העוגה בדיוק באמצע */
+            display: block;
+        }
+        .cake-gallery-hint {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            background: rgba(74, 63, 61, 0.82);
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 10px;
+            z-index: 2; /* מבטיח שהתגית תמיד תהיה מעל התמונה */
+        }
+
+        .cake-card-body {
+            padding: 6px 6px 8px 6px; /* צמצמנו שוליים מתים מסביב לטקסט */
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+
+        .cake-card-title {
+            font-weight: bold;
+            font-size: 14px;
+            color: #4a3f3d;
+            margin-bottom: 3px;
+            line-height: 1.25;
+        }
+        .cake-card-sub {
+            font-size: 11.5px;
+            color: #8a736e;
+        }
+        .cake-card-guests {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
             background-color: #fdf6f4;
             border: 1px solid #e6cbc3;
-            border-radius: 10px;
-            padding: 10px 14px;
-            margin-top: 8px;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 11.5px;
+            font-weight: bold;
+            color: #5c4d4a;
+            align-self: center;
+        }
+
+        .selected-preview-box {
+            background-color: #fdf6f4;
+            border: 1.5px solid #d9aea2;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 12px;
+        }
+        .selected-model-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ebd5ce;
+        }
+        .selected-model-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            object-fit: cover;
+            background-color: #f7ece8;
+            flex-shrink: 0;
+        }
+        .selected-model-info {
+            flex: 1;
+        }
+        .selected-model-title {
+            font-weight: bold;
+            font-size: 14.5px;
+            color: #4a3f3d;
+        }
+        .selected-model-sub {
+            font-size: 12.5px;
+            color: #8a736e;
+        }
+        .btn-change-model {
+            background: #fff;
+            border: 1px solid #c98f7f;
+            color: #c98f7f;
+            border-radius: 8px;
+            padding: 5px 9px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .cake-info-badge {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            font-size: 14px;
+            font-size: 13.5px;
             color: #7d584e;
         }
         .cake-info-guests {
             background-color: #ffffff;
             color: #5c4d4a;
             border: 1px solid #e6cbc3;
-            padding: 5px 12px;
+            padding: 4px 10px;
             border-radius: 20px;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 12.5px;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
         .people-icon {
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             flex-shrink: 0;
         }
         .row {
@@ -182,18 +326,134 @@
             margin-top: 14px;
             text-align: center;
         }
-        .btn-wa {
-            background-color: #25D366;
+        .btn-wa { background-color: #25D366; }
+        .btn-ics { background-color: #4285F4; }
+        .btn-clear { background-color: #b5a6a3; margin-top: 12px; padding: 10px; font-size: 14px; }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
         }
-        .btn-ics {
-            background-color: #4285F4;
+        .modal-box {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 86vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
-        .btn-clear {
-            background-color: #b5a6a3;
-            margin-top: 12px;
-            padding: 10px;
+        .modal-header {
+            padding: 14px 16px;
+            background-color: #fdf8f6;
+            border-bottom: 1px solid #ebd5ce;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #c98f7f;
+        }
+        .modal-close-btn {
+            background: #eedcd7;
+            border: none;
+            color: #4a3f3d;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+       
+        .modal-body {
+            padding: 16px;
+            overflow-y: auto;
+            display: flex; /* במקום 2 עמודות - תצוגה רחבה וברורה */
+            flex-direction: column;
+            gap: 18px;
+        }
+        .gallery-item-card {
+	    flex-shrink: 0;
+            border: 2px solid #eedcd7;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .gallery-item-card:hover {
+            border-color: #c98f7f;
+            transform: translateY(-2px);
+        }
+        .gallery-item-img {
+            width: 100%;
+            height: 280px; /* הגדלנו משמעותית מ-150px ל-280px */
+            background: #f7ece8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-item-footer {
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #fff;
+        }
+        .gallery-item-name {
+            font-weight: bold;
+            font-size: 16px;
+            color: #4a3f3d;
+            margin: 0;
+            text-align: right;
+        }
+        .gallery-select-btn {
+            background-color: #c98f7f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
             font-size: 14px;
+            font-weight: bold;
+            width: auto; /* הכפתור יושב בנוחות לצד השם */
+            white-space: nowrap;
+            cursor: pointer;
         }
+        .custom-in-cat-card {
+            border: 2px dashed #c98f7f;
+            background-color: #fdf8f6;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px 14px;
+            min-height: 140px;
+        }
+
+
         .admin-box {
             background-color: #f0f4ff;
             border: 2px dashed #4285F4;
@@ -284,14 +544,16 @@
         body.large-text textarea,
         body.large-text .radio-option label,
         body.large-text .disclaimer-box,
-        body.large-text .cake-info-badge {
-            font-size: 18px !important;
+        body.large-text .cake-card-title {
+            font-size: 17px !important;
         }
         body.high-contrast {
             background-color: #000 !important;
             color: #fff !important;
         }
-        body.high-contrast .container {
+        body.high-contrast .container,
+        body.high-contrast .modal-box,
+        body.high-contrast .modal-header {
             background-color: #111 !important;
             border: 2px solid #ffff00 !important;
             box-shadow: none !important;
@@ -300,10 +562,24 @@
         body.high-contrast label.field-label,
         body.high-contrast p.subtitle,
         body.high-contrast .disclaimer-box,
-        body.high-contrast .cake-info-badge {
+        body.high-contrast .cake-card-title,
+        body.high-contrast .selected-model-title,
+        body.high-contrast .gallery-item-name,
+        body.high-contrast .modal-header h3 {
             color: #ffff00 !important;
             background-color: #000 !important;
             border-color: #ffff00 !important;
+        }
+        body.high-contrast .cake-card,
+        body.high-contrast .gallery-item-card,
+        body.high-contrast .selected-preview-box {
+            background-color: #000 !important;
+            border-color: #ffff00 !important;
+            color: #fff !important;
+        }
+        body.high-contrast .cake-card.selected {
+            background-color: #333300 !important;
+            border: 3px solid #ffff00 !important;
         }
         body.high-contrast input,
         body.high-contrast select,
@@ -318,14 +594,14 @@
             border: 2px solid #ffff00 !important;
         }
         body.high-contrast .radio-option input[type="radio"]:checked + label,
-        body.high-contrast .cake-info-guests {
+        body.high-contrast .cake-info-guests,
+        body.high-contrast .gallery-select-btn {
             background-color: #ffff00 !important;
             color: #000 !important;
         }
     </style>
 </head>
 <body>
-
 <button type="button" class="a11y-btn" onclick="toggleA11yMenu()" aria-label="תפריט נגישות" title="נגישות">♿</button>
 <div class="a11y-menu hidden" id="a11yMenu">
     <h4>התאמות נגישות</h4>
@@ -335,7 +611,7 @@
 </div>
 
 <div class="container" id="mainContainer">
-    
+
     <div class="admin-box hidden" id="adminPanel">
         <div class="admin-header">
             <h3>📅 הוספת הזמנה שאושרה ליומן</h3>
@@ -351,7 +627,7 @@
         <h1 class="brand-title">העוגות של הודיה</h1>
         <p class="subtitle">איזו עוגה הייתם רוצים להזמין</p>
     </div>
-    
+
     <div class="form-group">
         <label class="field-label" for="customerName">שם מלא:</label>
         <input type="text" id="customerName" required>
@@ -367,7 +643,6 @@
             <input type="time" id="orderTime">
         </div>
     </div>
-
     <div class="form-group">
         <label class="field-label" for="deliveryType">אופן קבלה:</label>
         <select id="deliveryType" onchange="toggleAddress()">
@@ -382,26 +657,22 @@
     </div>
 
     <div class="form-group">
-        <label class="field-label" for="cakeType">סוג העוגה:</label>
-        <select id="cakeType" onchange="toggleCakeDetails()">
-            <option value="" selected>-- בחרו סוג עוגה --</option>
-            <option value="בנטו (קוטר 10 ס&quot;מ, גובה 6 ס&quot;מ - מתאים לזוג)">בנטו • קוטר 10 ס"מ, גובה 6 ס"מ (🧑‍🤝‍🧑 2)</option>
-            <option value="בנטו לב (קוטר 10 ס&quot;מ, גובה 6 ס&quot;מ - מתאים לזוג)">בנטו לב • קוטר 10 ס"מ, גובה 6 ס"מ (🧑‍🤝‍🧑 2)</option>
-            <option value="מארז בנטו (עוגת בנטו קוטר 10 ס&quot;מ, גובה 6 ס&quot;מ + 6 קאפקייקס מעוצבים)">מארז בנטו • עוגת בנטו + 6 קאפקייקס מעוצבים</option>
-            <option value="מיני (קוטר 12 ס&quot;מ, גובה 10 ס&quot;מ - 8-10 אנשים)">מיני • קוטר 12 ס"מ, גובה 10 ס"מ (🧑‍🤝‍🧑 8-10)</option>
-            <option value="מיני לב (קוטר 12 ס&quot;מ, גובה 10 ס&quot;מ - 8-10 אנשים)">מיני לב • קוטר 12 ס"מ, גובה 10 ס"מ (🧑‍🤝‍🧑 8-10)</option>
-            <option value="עוגה מעוצבת (קוטר 20 ס&quot;מ - 18-20 אנשים)">עוגה מעוצבת • קוטר 20 ס"מ (🧑‍🤝‍🧑 18-20)</option>
-            <option value="עוגה מעוצבת לב (קוטר 20 ס&quot;מ - 18-20 אנשים)">עוגה מעוצבת לב • קוטר 20 ס"מ (🧑‍🤝‍🧑 18-20)</option>
-            <option value="עוגת גן A4 (כולל דף סוכר ועיצוב אישי)">עוגת גן A4 • כולל דף סוכר ועיצוב אישי</option>
-            <option value="עוגת גן A3 (כולל דף סוכר ועיצוב אישי)">עוגת גן A3 • כולל דף סוכר ועיצוב אישי</option>
-            <option value="בצק פריך">בצק פריך</option>
-            <option value="מוס">מוס</option>
-            <option value="אחר">אחר (מלל חופשי)</option>
-        </select>
+        <label class="field-label">בחרו קטגוריה לצפייה בדגמים:</label>
+        <div class="catalog-grid" id="catalogGrid"></div>
 
-        <div class="cake-info-badge hidden" id="cakeInfoBadge">
-            <span id="cakeDimensionsText"></span>
-            <span class="cake-info-guests" id="cakeGuestsText"></span>
+        <div class="selected-preview-box hidden" id="selectedPreviewBox">
+            <div class="selected-model-row">
+                <img id="selectedModelThumb" class="selected-model-thumb" src="" alt="">
+                <div class="selected-model-info">
+                    <div class="selected-model-title" id="selectedModelTitle"></div>
+                    <div class="selected-model-sub" id="selectedModelSub"></div>
+                </div>
+                <button type="button" class="btn-change-model" id="btnChangeModel">החלף</button>
+            </div>
+            <div class="cake-info-badge">
+                <span id="cakeDimensionsText"></span>
+                <span class="cake-info-guests" id="cakeGuestsText"></span>
+            </div>
         </div>
     </div>
 
@@ -414,7 +685,6 @@
         <label class="field-label" for="customCakeText">פירוט סוג העוגה:</label>
         <input type="text" id="customCakeText" placeholder="הקלידו כאן את סוג העוגה או המאפה">
     </div>
-
     <div class="form-group">
         <label class="field-label">כשרות:</label>
         <div class="radio-group">
@@ -466,7 +736,6 @@
         <label class="field-label" for="orderNotes">הערות ודגשים (לא חובה):</label>
         <textarea id="orderNotes"></textarea>
     </div>
-
     <div class="disclaimer-box">
         שימו לב: שליחת הפרטים אינה מהווה אישור סופי או התחייבות להזמנה. אישור ההזמנה ותיאום התשלום יתבצעו מולכם בהודעה חוזרת בוואטסאפ.
     </div>
@@ -474,8 +743,22 @@
     <button type="button" class="btn btn-wa" onclick="sendOrderToWhatsApp()">שליחת העוגה שהייתי רוצה בוואטסאפ 📲</button>
     <button type="button" class="btn btn-clear" onclick="clearForm()">נקה טופס</button>
 </div>
+
+<!-- חלונית קטלוג תמונות נפתחת -->
+<div class="modal-overlay hidden" id="galleryModal" onclick="if(event.target===this) closeGalleryModal()">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalCategoryTitle">קטלוג</h3>
+            <button type="button" class="modal-close-btn" onclick="closeGalleryModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modalGalleryGrid"></div>
+    </div>
+</div>
+
+<script src="catalog.js"></script>
 <script>
     const MY_PHONE = '972546686383';
+    let selectedState = null;
 
     const COLOR_PEOPLE_SVG = '<svg class="people-icon" viewBox="0 0 24 24">' +
         '<circle cx="16.5" cy="7.5" r="2.5" fill="#64b5f6"/>' +
@@ -491,204 +774,263 @@
         }
     })();
 
+    function renderCategoryCards() {
+        const grid = document.getElementById('catalogGrid');
+        if (typeof CAKES_CATALOG === 'undefined' || !Array.isArray(CAKES_CATALOG)) {
+            grid.innerHTML = '<p style="padding:10px;text-align:center;">לא נמצא קובץ קטלוג (catalog.js)</p>';
+            return;
+        }
+        grid.innerHTML = '';
+
+        CAKES_CATALOG.forEach(cat => {
+            const isSelected = selectedState && selectedState.category.id === cat.id;
+            const card = document.createElement('div');
+            card.className = 'cake-card' + (isSelected ? ' selected' : '');
+            card.onclick = () => handleCategoryClick(cat);
+
+            const imgWrapper = document.createElement('div');
+            imgWrapper.className = 'cake-img-wrapper';
+
+            const img = document.createElement('img');
+            img.src = cat.coverImage;
+            img.alt = cat.title;
+            img.loading = 'lazy';
+            img.onerror = function() {
+                imgWrapper.innerHTML = '<span class="cake-img-fallback">🎂</span>';
+            };
+            imgWrapper.appendChild(img);
+
+            if (cat.items && cat.items.length > 0) {
+                const hint = document.createElement('span');
+                hint.className = 'cake-gallery-hint';
+                hint.textContent = '📸 ' + cat.items.length + ' דגמים';
+                imgWrapper.appendChild(hint);
+            }
+
+            const body = document.createElement('div');
+            body.className = 'cake-card-body';
+
+            const title = document.createElement('div');
+            title.className = 'cake-card-title';
+            title.textContent = cat.title;
+
+            const sub = document.createElement('div');
+            sub.className = 'cake-card-sub';
+            sub.textContent = cat.dimensions || '';
+
+            body.appendChild(title);
+            body.appendChild(sub);
+
+            if (cat.guests || cat.guestsText) {
+                const guestsBadge = document.createElement('div');
+                guestsBadge.className = 'cake-card-guests';
+                if (cat.guests) {
+                    guestsBadge.innerHTML = COLOR_PEOPLE_SVG + '<span>' + cat.guests + '</span>';
+                } else {
+                    guestsBadge.textContent = cat.guestsText;
+                }
+                body.appendChild(guestsBadge);
+            }
+
+            card.appendChild(imgWrapper);
+            card.appendChild(body);
+            grid.appendChild(card);
+        });
+    }
+
+
+
+    function handleCategoryClick(cat) {
+        if (cat.type === 'custom' || !cat.items || cat.items.length === 0) {
+            applySelection(cat, null);
+            return;
+        }
+        openGalleryModal(cat);
+    }
+
+    function openGalleryModal(cat) {
+        document.getElementById('modalCategoryTitle').textContent = cat.title + ' - בחרו דגם';
+        const grid = document.getElementById('modalGalleryGrid');
+        grid.innerHTML = '';
+
+        cat.items.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'gallery-item-card';
+            card.onclick = () => {
+                applySelection(cat, item);
+                closeGalleryModal();
+            };
+
+            const imgBox = document.createElement('div');
+            imgBox.className = 'gallery-item-img';
+            const img = document.createElement('img');
+            img.src = item.image;
+            img.alt = item.name;
+            img.loading = 'lazy';
+            img.onerror = function() {
+                imgBox.innerHTML = '<span style="font-size:40px;">🧁</span>';
+            };
+            imgBox.appendChild(img);
+
+            const footer = document.createElement('div');
+            footer.className = 'gallery-item-footer';
+            const nameEl = document.createElement('div');
+            nameEl.className = 'gallery-item-name';
+            nameEl.textContent = item.name;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gallery-select-btn';
+            btn.textContent = 'בחירה בדגם זה';
+
+            footer.appendChild(nameEl);
+            footer.appendChild(btn);
+            card.appendChild(imgBox);
+            card.appendChild(footer);
+            grid.appendChild(card);
+        });
+
+        const customCard = document.createElement('div');
+        customCard.className = 'gallery-item-card custom-in-cat-card';
+        customCard.onclick = () => {
+            applySelection(cat, { id: 'custom-design', name: 'עיצוב אישי חדש', image: cat.coverImage });
+            closeGalleryModal();
+        };
+        customCard.innerHTML = '<div style="font-size:32px;margin-bottom:6px;">🎨</div>' +
+            '<div class="gallery-item-name">עיצוב אישי חדש</div>' +
+            '<div style="font-size:12px;color:#7d584e;margin-bottom:8px;">יש לי רעיון משלי לקטגוריה זו</div>' +
+            '<button type="button" class="gallery-select-btn">בחירה</button>';
+        grid.appendChild(customCard);
+
+        document.getElementById('galleryModal').classList.remove('hidden');
+    }
+
+    function closeGalleryModal() {
+        document.getElementById('galleryModal').classList.add('hidden');
+    }
+    function applySelection(cat, item) {
+        selectedState = { category: cat, item: item };
+        renderCategoryCards();
+
+        const previewBox = document.getElementById('selectedPreviewBox');
+        const thumb = document.getElementById('selectedModelThumb');
+        const titleEl = document.getElementById('selectedModelTitle');
+        const subEl = document.getElementById('selectedModelSub');
+        const changeBtn = document.getElementById('btnChangeModel');
+        const dimText = document.getElementById('cakeDimensionsText');
+        const guestsText = document.getElementById('cakeGuestsText');
+        const customCakeGroup = document.getElementById('customCakeGroup');
+        const shortbreadGroup = document.getElementById('shortbreadGroup');
+
+        customCakeGroup.classList.add('hidden');
+        shortbreadGroup.classList.add('hidden');
+
+        thumb.src = (item && item.image) ? item.image : cat.coverImage;
+        thumb.onerror = function() { this.style.display = 'none'; };
+        thumb.onload = function() { this.style.display = 'block'; };
+
+        titleEl.textContent = cat.title;
+        subEl.textContent = item ? 'דגם נבחר: ' + item.name : 'התאמה אישית';
+
+        if (cat.items && cat.items.length > 0) {
+            changeBtn.classList.remove('hidden');
+            changeBtn.onclick = () => openGalleryModal(cat);
+        } else {
+            changeBtn.classList.add('hidden');
+        }
+
+        dimText.textContent = cat.dimensions || '';
+        if (cat.guests) {
+            guestsText.innerHTML = COLOR_PEOPLE_SVG + '<span>' + cat.guests + '</span>';
+        } else if (cat.guestsText) {
+            guestsText.textContent = cat.guestsText;
+        } else {
+            guestsText.textContent = '';
+        }
+
+        previewBox.classList.remove('hidden');
+
+        if (cat.type === 'custom') {
+            customCakeGroup.classList.remove('hidden');
+            document.getElementById('customCakeText').focus();
+        } else if (cat.type === 'shortbread') {
+            shortbreadGroup.classList.remove('hidden');
+            document.getElementById('shortbreadDetails').focus();
+        }
+    }
+
     function extractOrderDataFromText() {
         const raw = document.getElementById('pasteOrderText').value.trim();
-        if (!raw) {
-            alert('נא להדביק קודם את הודעת ההזמנה מוואטסאפ.');
-            return null;
-        }
-
+        if (!raw) { alert('נא להדביק קודם את הודעת ההזמנה מוואטסאפ.'); return null; }
         const cleanRaw = raw.replace(/\*/g, '');
         const lines = cleanRaw.split('\n');
-        
-        let customerName = 'לקוח/ה';
-        let dateLine = '';
-        let cakeLine = '';
-        let location = 'איסוף עצמי';
+        let customerName = 'לקוח/ה', dateLine = '', cakeLine = '', location = 'איסוף עצמי';
 
-        lines.forEach(function(rawLine) {
+        lines.forEach(rawLine => {
             const line = rawLine.trim();
-            if (line.startsWith('שם:')) {
-                customerName = line.substring(3).trim();
-            } else if (line.startsWith('מועד:')) {
-                dateLine = line.substring(5).trim();
-            } else if (line.startsWith('סוג עוגה:')) {
-                cakeLine = line.substring(9).trim();
-            } else if (line.startsWith('אופן קבלה:')) {
-                location = line.substring(10).trim();
-            }
+            if (line.startsWith('שם:')) customerName = line.substring(3).trim();
+            else if (line.startsWith('מועד:')) dateLine = line.substring(5).trim();
+            else if (line.startsWith('סוג עוגה:')) cakeLine = line.substring(9).trim();
+            else if (line.startsWith('אופן קבלה:')) location = line.substring(10).trim();
         });
 
-        if (!dateLine || !dateLine.includes('/')) {
-            alert('לא זוהה תאריך תקין בהודעה. ודאו שהעתקתם את כל הודעת ההזמנה.');
-            return null;
-        }
-
+        if (!dateLine || !dateLine.includes('/')) { alert('לא זוהה תאריך תקין בהודעה.'); return null; }
         const partsBySpace = dateLine.split(' ');
-        const datePart = partsBySpace.shift();
-        const dParts = datePart.split('/');
-        
-        if (dParts.length !== 3) {
-            alert('פורמט תאריך לא תקין בהודעה.');
-            return null;
-        }
-
-        const day = dParts.shift().padStart(2, '0');
-        const month = dParts.shift().padStart(2, '0');
-        const year = dParts.shift();
-        
+        const dParts = partsBySpace[0].split('/');
+        if (dParts.length !== 3) { alert('פורמט תאריך לא תקין בהודעה.'); return null; }
+        const day = dParts[0].padStart(2, '0'), month = dParts[1].padStart(2, '0'), year = dParts[2];
         let timeStr = '';
-        partsBySpace.forEach(function(token) {
-            if (token.includes(':')) {
-                timeStr = token;
-            }
-        });
+        partsBySpace.forEach(t => { if (t.includes(':')) timeStr = t; });
 
         const isoDate = year + '-' + month + '-' + day;
         const cleanDate = year + month + day;
-        const cakeShort = cakeLine ? ' - ' + cakeLine.split(' (').shift().trim() : '';
-        const title = 'הזמנה: ' + customerName + cakeShort;
-
-        return { isoDate, cleanDate, timeStr, title, location, cleanRaw };
+        const cakeShort = cakeLine ? ' - ' + cakeLine.split(' (')[0].trim() : '';
+        return { isoDate, cleanDate, timeStr, title: 'הזמנה: ' + customerName + cakeShort, location, cleanRaw };
     }
-
     function downloadIcsFile() {
         const info = extractOrderDataFromText();
         if (!info) return;
-
-        let dtStart = '';
-        let dtEnd = '';
-
+        let dtStart = '', dtEnd = '';
         if (info.timeStr) {
             const tParts = info.timeStr.split(':');
-            const hh = tParts.shift().padStart(2, '0');
-            const mm = tParts.shift().padStart(2, '0');
+            const hh = tParts[0].padStart(2, '0'), mm = tParts[1].padStart(2, '0');
             dtStart = 'DTSTART:' + info.cleanDate + 'T' + hh + mm + '00';
-            
-            const startObj = new Date(info.isoDate + 'T' + hh + ':' + mm + ':00');
-            const endObj = new Date(startObj.getTime() + 60 * 60 * 1000);
-            
-            const endY = endObj.getFullYear();
-            const endM = String(endObj.getMonth() + 1).padStart(2, '0');
-            const endD = String(endObj.getDate()).padStart(2, '0');
-            const endH = String(endObj.getHours()).padStart(2, '0');
-            const endMin = String(endObj.getMinutes()).padStart(2, '0');
-            
-            dtEnd = 'DTEND:' + endY + endM + endD + 'T' + endH + endMin + '00';
+            const endObj = new Date(new Date(info.isoDate + 'T' + hh + ':' + mm + ':00').getTime() + 3600000);
+            dtEnd = 'DTEND:' + endObj.getFullYear() + String(endObj.getMonth() + 1).padStart(2, '0') +
+                String(endObj.getDate()).padStart(2, '0') + 'T' + String(endObj.getHours()).padStart(2, '0') +
+                String(endObj.getMinutes()).padStart(2, '0') + '00';
         } else {
             dtStart = 'DTSTART;VALUE=DATE:' + info.cleanDate;
-            const startObj = new Date(info.isoDate + 'T12:00:00');
-            const nextObj = new Date(startObj.getTime() + 24 * 60 * 60 * 1000);
-            const nextY = nextObj.getFullYear();
-            const nextM = String(nextObj.getMonth() + 1).padStart(2, '0');
-            const nextD = String(nextObj.getDate()).padStart(2, '0');
-            dtEnd = 'DTEND;VALUE=DATE:' + nextY + nextM + nextD;
+            const nextObj = new Date(new Date(info.isoDate + 'T12:00:00').getTime() + 86400000);
+            dtEnd = 'DTEND;VALUE=DATE:' + nextObj.getFullYear() + String(nextObj.getMonth() + 1).padStart(2, '0') +
+                String(nextObj.getDate()).padStart(2, '0');
         }
-
-        const desc = info.cleanRaw.replace(/\r?\n/g, '\\n');
         const icsLines = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Hodayas Cakes//HE',
-            'BEGIN:VEVENT',
-            'UID:hodaya_current_order@hodayascakes.local',
-            dtStart,
-            dtEnd,
-            'SUMMARY:' + info.title,
-            'DESCRIPTION:' + desc,
-            'LOCATION:' + info.location,
-            'END:VEVENT',
-            'END:VCALENDAR'
+            'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hodayas Cakes//HE', 'BEGIN:VEVENT',
+            'UID:hodaya_current_order@hodayascakes.local', dtStart, dtEnd,
+            'SUMMARY:' + info.title, 'DESCRIPTION:' + info.cleanRaw.replace(/\r?\n/g, '\\n'),
+            'LOCATION:' + info.location, 'END:VEVENT', 'END:VCALENDAR'
         ].join('\r\n');
-
         const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = 'hodaya_order.ics';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        a.href = url; a.download = 'hodaya_order.ics';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
         URL.revokeObjectURL(url);
     }
-    function toggleA11yMenu() {
-        document.getElementById('a11yMenu').classList.toggle('hidden');
-    }
 
-    function toggleLargeText() {
-        document.body.classList.toggle('large-text');
-    }
-
-    function toggleHighContrast() {
-        document.body.classList.toggle('high-contrast');
-    }
-
+    function toggleA11yMenu() { document.getElementById('a11yMenu').classList.toggle('hidden'); }
+    function toggleLargeText() { document.body.classList.toggle('large-text'); }
+    function toggleHighContrast() { document.body.classList.toggle('high-contrast'); }
     function resetA11y() {
         document.body.classList.remove('large-text', 'high-contrast');
         document.getElementById('a11yMenu').classList.add('hidden');
     }
-
     function toggleAddress() {
-        const type = document.getElementById('deliveryType').value;
-        const addressGroup = document.getElementById('addressGroup');
-        if (type === 'משלוח') {
-            addressGroup.classList.remove('hidden');
-        } else {
-            addressGroup.classList.add('hidden');
-        }
+        const isDelivery = document.getElementById('deliveryType').value === 'משלוח';
+        document.getElementById('addressGroup').classList.toggle('hidden', !isDelivery);
     }
-
-    function toggleCakeDetails() {
-        const cakeType = document.getElementById('cakeType').value;
-        const customCakeGroup = document.getElementById('customCakeGroup');
-        const customCakeInput = document.getElementById('customCakeText');
-        const shortbreadGroup = document.getElementById('shortbreadGroup');
-        const shortbreadInput = document.getElementById('shortbreadDetails');
-        
-        const infoBadge = document.getElementById('cakeInfoBadge');
-        const dimText = document.getElementById('cakeDimensionsText');
-        const guestsText = document.getElementById('cakeGuestsText');
-
-        customCakeGroup.classList.add('hidden');
-        shortbreadGroup.classList.add('hidden');
-        infoBadge.classList.add('hidden');
-
-        if (cakeType.startsWith('מארז בנטו')) {
-            dimText.textContent = 'קוטר 10 ס"מ, גובה 6 ס"מ';
-            guestsText.textContent = 'עוגת בנטו + 6 קאפקייקס מעוצבים';
-            infoBadge.classList.remove('hidden');
-        } else if (cakeType.includes('בנטו')) {
-            dimText.textContent = 'קוטר 10 ס"מ | גובה 6 ס"מ';
-            guestsText.innerHTML = COLOR_PEOPLE_SVG + '<span>2</span>';
-            infoBadge.classList.remove('hidden');
-        } else if (cakeType.includes('מיני')) {
-            dimText.textContent = 'קוטר 12 ס"מ | גובה 10 ס"מ';
-            guestsText.innerHTML = COLOR_PEOPLE_SVG + '<span>8-10</span>';
-            infoBadge.classList.remove('hidden');
-        } else if (cakeType.includes('עוגה מעוצבת')) {
-            dimText.textContent = 'קוטר 20 ס"מ';
-            guestsText.innerHTML = COLOR_PEOPLE_SVG + '<span>18-20</span>';
-            infoBadge.classList.remove('hidden');
-        } else if (cakeType.startsWith('עוגת גן ')) {
-            dimText.textContent = cakeType.startsWith('עוגת גן A4') ? 'גודל A4' : 'גודל A3';
-            guestsText.textContent = 'כולל דף סוכר ועיצוב אישי';
-            infoBadge.classList.remove('hidden');
-        }
-
-        if (cakeType === 'אחר') {
-            customCakeGroup.classList.remove('hidden');
-            customCakeInput.focus();
-        } else if (cakeType === 'בצק פריך') {
-            shortbreadGroup.classList.remove('hidden');
-            shortbreadInput.focus();
-        }
-    }
-
-    function formatDateHebrew(dateStr) {
-        if (!dateStr) return '';
-        return dateStr.split('-').reverse().join('/');
-    }
-
+    function formatDateHebrew(dateStr) { return dateStr ? dateStr.split('-').reverse().join('/') : ''; }
     function getRadioValue(name) {
         const checked = document.querySelector('input[name="' + name + '"]:checked');
         return checked ? checked.value : '';
@@ -700,105 +1042,68 @@
         const time = document.getElementById('orderTime').value;
         const type = document.getElementById('deliveryType').value;
         const address = document.getElementById('deliveryAddress').value.trim();
-        
-        const cakeSelect = document.getElementById('cakeType').value;
         const customCake = document.getElementById('customCakeText').value.trim();
         const shortbread = document.getElementById('shortbreadDetails').value.trim();
-        
-        let cake = cakeSelect;
-        if (cakeSelect === 'אחר') {
-            cake = customCake;
-        } else if (cakeSelect === 'בצק פריך' && shortbread) {
-            cake = 'בצק פריך (' + shortbread + ')';
-        }
 
-        const kosher = getRadioValue('kosher');
-        const flavor = getRadioValue('flavor');
-        const allergies = document.getElementById('allergies').value.trim();
-        const cakeText = document.getElementById('cakeText').value.trim();
-        const design = document.getElementById('cakeDesign').value.trim();
-        const notes = document.getElementById('orderNotes').value.trim();
-
-        if (!name || !date) {
-            alert('נא למלא שם מלא ותאריך מבוקש.');
-            return null;
+        let cake = '';
+        if (selectedState) {
+            const cat = selectedState.category, item = selectedState.item;
+            if (cat.type === 'custom') cake = customCake || cat.title;
+            else {
+                cake = cat.title + (cat.dimensions ? ' (' + cat.dimensions + ')' : '');
+                if (item) cake += ' | דגם: ' + item.name;
+                if (cat.type === 'shortbread' && shortbread) cake += ' | פירוט: ' + shortbread;
+            }
         }
-        return { name, date, time, type, address, cake, kosher, flavor, allergies, cakeText, design, notes };
+        if (!name || !date) { alert('נא למלא שם מלא ותאריך מבוקש.'); return null; }
+        return {
+            name, date, time, type, address, cake,
+            kosher: getRadioValue('kosher'), flavor: getRadioValue('flavor'),
+            allergies: document.getElementById('allergies').value.trim(),
+            cakeText: document.getElementById('cakeText').value.trim(),
+            design: document.getElementById('cakeDesign').value.trim(),
+            notes: document.getElementById('orderNotes').value.trim()
+        };
     }
 
     function sendOrderToWhatsApp() {
         const data = getFormData();
         if (!data) return;
-
-        const deliveryText = data.type === 'משלוח' 
-            ? 'משלוח לכתובת: ' + (data.address || 'לא צוינה כתובת') 
-            : 'איסוף עצמי';
-
+        const deliveryText = data.type === 'משלוח' ? 'משלוח לכתובת: ' + (data.address || 'לא צוינה כתובת') : 'איסוף עצמי';
         const timeText = data.time ? ' בשעה ' + data.time : '';
-
         let text = '*🧁 הזמנה חדשה - העוגות של הודיה 🧁*\n\n';
-        text += '*שם:* ' + data.name + '\n';
-        text += '*מועד:* ' + formatDateHebrew(data.date) + timeText + '\n';
-        text += '*אופן קבלה:* ' + deliveryText + '\n';
-        
-        if (data.cake) {
-            text += '*סוג עוגה:* ' + data.cake + '\n';
-        }
-        
+        text += '*שם:* ' + data.name + '\n*מועד:* ' + formatDateHebrew(data.date) + timeText + '\n*אופן קבלה:* ' + deliveryText + '\n';
+        if (data.cake) text += '*סוג עוגה:* ' + data.cake + '\n';
         let specs = [];
         if (data.kosher) specs.push('*כשרות:* ' + data.kosher);
         if (data.flavor) specs.push('*בסיס:* ' + data.flavor);
-        if (specs.length > 0) {
-            text += specs.join(' | ') + '\n';
-        }
-
-        if (data.allergies) {
-            text += '*⚠️ רגישויות:* ' + data.allergies + '\n';
-        }
-        
-        if (data.cakeText) {
-            text += '*כיתוב על העוגה:* ' + data.cakeText + '\n';
-        }
-        if (data.design) {
-            text += '*עיצוב וצבעים:* ' + data.design + '\n';
-        }
-        if (data.notes) {
-            text += '*הערות:* ' + data.notes + '\n';
-        }
+        if (specs.length > 0) text += specs.join(' | ') + '\n';
+        if (data.allergies) text += '*⚠️ רגישויות:* ' + data.allergies + '\n';
+        if (data.cakeText) text += '*כיתוב על העוגה:* ' + data.cakeText + '\n';
+        if (data.design) text += '*עיצוב וצבעים:* ' + data.design + '\n';
+        if (data.notes) text += '*הערות:* ' + data.notes + '\n';
 
         const encodedText = encodeURIComponent(text.trim());
         const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-        if (isMobile) {
-            window.location.href = 'whatsapp://send?phone=' + MY_PHONE + '&text=' + encodedText;
-        } else {
-            window.open('https://whatsapp.com' + MY_PHONE + '&text=' + encodedText, '_blank');
-        }
+        if (isMobile) window.location.href = 'whatsapp://send?phone=' + MY_PHONE + '&text=' + encodedText;
+        else window.open('https://wa.me' + MY_PHONE + '?text=' + encodedText, '_blank');
     }
 
     function clearForm() {
-        if(confirm('לנקות את כל השדות?')) {
-            document.getElementById('customerName').value = '';
-            document.getElementById('orderDate').value = '';
-            document.getElementById('orderTime').value = '';
+        if (confirm('לנקות את כל השדות?')) {
+            ['customerName', 'orderDate', 'orderTime', 'deliveryAddress', 'customCakeText', 'shortbreadDetails', 'allergies', 'cakeText', 'cakeDesign', 'orderNotes'].forEach(id => document.getElementById(id).value = '');
             document.getElementById('deliveryType').value = 'איסוף עצמי';
-            document.getElementById('deliveryAddress').value = '';
-            document.getElementById('cakeType').value = '';
-            document.getElementById('customCakeText').value = '';
-            document.getElementById('shortbreadDetails').value = '';
-            
+            selectedState = null;
+            renderCategoryCards();
+            document.getElementById('selectedPreviewBox').classList.add('hidden');
+            document.getElementById('customCakeGroup').classList.add('hidden');
+            document.getElementById('shortbreadGroup').classList.add('hidden');
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
-            
-            document.getElementById('allergies').value = '';
-            document.getElementById('cakeText').value = '';
-            document.getElementById('cakeDesign').value = '';
-            document.getElementById('orderNotes').value = '';
-            
             toggleAddress();
-            toggleCakeDetails();
         }
     }
-</script>
 
+    renderCategoryCards();
+</script>
 </body>
 </html>
