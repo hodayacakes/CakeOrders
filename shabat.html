@@ -355,8 +355,25 @@
     let SHABBAT_MENU = [];
     let cart = {};
 
+function loadMenuFromGoogle() {
+        const list = document.getElementById('menuList');
+        fetch(GOOGLE_SCRIPT_URL)
+            .then(function(response) {
+                return response.text();
+            })
+            .then(function(text) {
+                // מנקה עטיפת callback אם נשארה בקוד של גוגל
+                const cleanJson = text.replace(/^[^(]*\(/, '').replace(/\);?$/, '');
+                SHABBAT_MENU = JSON.parse(cleanJson);
+                renderMenu();
+            })
+            .catch(function(error) {
+                list.innerHTML = '<div class="loading-text" style="color:#d65a62;">שגיאה בטעינה: ' + error.message + '</div>';
+            });
+    }
 
 
+/*
     function handleGoogleMenuData(data) {
         SHABBAT_MENU = data;
         renderMenu();
@@ -377,7 +394,7 @@
     }
 
 
-   /*
+   
     async function loadMenuFromGoogle() {
         const list = document.getElementById('menuList');
         try {
