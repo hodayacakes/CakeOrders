@@ -922,7 +922,7 @@
         }
         openGalleryModal(cat);
     }
-       function openGalleryModal(cat) {
+          function openGalleryModal(cat) {
         document.getElementById('modalCategoryTitle').textContent = cat.title + ' - בחרו דגם';
         const grid = document.getElementById('modalGalleryGrid');
         grid.innerHTML = '';
@@ -1001,24 +1001,24 @@
                     dots.push(dot);
                 });
 
-                const prevBtn = document.createElement('button');
-                prevBtn.type = 'button';
-                prevBtn.className = 'carousel-arrow prev';
-                prevBtn.innerHTML = '❯';
-                prevBtn.onclick = (e) => {
+                // חץ ימינה (חזרה לתמונה הקודמת)
+                const rightBtn = document.createElement('button');
+                rightBtn.type = 'button';
+                rightBtn.className = 'carousel-arrow prev';
+                rightBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+                rightBtn.onclick = (e) => {
                     e.stopPropagation();
-                    const prevIdx = Math.max(0, activeIndex - 1);
-                    track.scrollTo({ left: -prevIdx * track.clientWidth, behavior: 'smooth' });
+                    track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
                 };
 
-                const nextBtn = document.createElement('button');
-                nextBtn.type = 'button';
-                nextBtn.className = 'carousel-arrow next';
-                nextBtn.innerHTML = '❮';
-                nextBtn.onclick = (e) => {
+                // חץ שמאלה (מעבר לתמונה הבאה)
+                const leftBtn = document.createElement('button');
+                leftBtn.type = 'button';
+                leftBtn.className = 'carousel-arrow next';
+                leftBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+                leftBtn.onclick = (e) => {
                     e.stopPropagation();
-                    const nextIdx = Math.min(variants.length - 1, activeIndex + 1);
-                    track.scrollTo({ left: -nextIdx * track.clientWidth, behavior: 'smooth' });
+                    track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
                 };
 
                 track.addEventListener('scroll', () => {
@@ -1033,8 +1033,8 @@
 
                 imgBox.appendChild(track);
                 imgBox.appendChild(badge);
-                imgBox.appendChild(prevBtn);
-                imgBox.appendChild(nextBtn);
+                imgBox.appendChild(rightBtn);
+                imgBox.appendChild(leftBtn);
                 imgBox.appendChild(dotsBox);
             }
 
@@ -1263,4 +1263,3 @@
 </script>
 </body>
 </html>
-
