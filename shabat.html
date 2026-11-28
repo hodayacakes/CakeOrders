@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>העוגות של הודיה - תפריט שבת 🥧</title>
+
+    <meta property="og:title" content="העוגות של הודיה 🥧 | תפריט מתוקים לשבת" />
+    <meta property="og:description" content="הזמנת עוגות ומארזי עוגיות לשבת! מלאי מוגבל - הזמינו עכשיו בקליק." />
+    <meta property="og:type" content="website" />
+
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #fdf8f6;
+            color: #4a3f3d;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(217, 174, 162, 0.2);
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+        }
+        .brand-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .brand-logo-clean {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            display: block;
+            margin: 0 auto 8px auto;
+        }
+        h1.brand-title {
+            color: #c98f7f;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 4px 0 4px 0;
+        }
+        .shabbat-badge {
+            display: inline-block;
+            background-color: #fdf6f4;
+            border: 1.5px solid #c98f7f;
+            color: #c98f7f;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label.field-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14.5px;
+            color: #5c4d4a;
+        }
+        input[type="text"], input[type="tel"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e6d5d0;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            font-family: inherit;
+            background-color: #fff;
+            color: #333;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #d9aea2;
+        }
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .menu-item {
+            border: 1.5px solid #eedcd7;
+            border-radius: 12px;
+            padding: 10px 12px;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+        .menu-item.has-qty {
+            border-color: #c98f7f;
+            background-color: #fdf8f6;
+            box-shadow: 0 2px 8px rgba(201, 143, 127, 0.15);
+        }
+        .menu-item.sold-out {
+            opacity: 0.55;
+            background-color: #f5f5f5;
+            border-color: #ddd;
+        }
+        .item-thumb {
+            width: 68px;
+            height: 68px;
+            border-radius: 10px;
+            object-fit: cover;
+            background-color: #f7ece8;
+            border: 1px solid #ebd5ce;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            overflow: hidden;
+        }
+        .item-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-title {
+            font-weight: bold;
+            font-size: 15px;
+            color: #4a3f3d;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .item-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+        .item-price {
+            font-weight: bold;
+            color: #c98f7f;
+            font-size: 14.5px;
+        }
+        .tag-kosher {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .tag-dairy {
+            background-color: #e8f1fa;
+            color: #2b579a;
+        }
+        .tag-parve {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        .item-stock.low {
+            color: #d65a62;
+            font-size: 11.5px;
+            font-weight: bold;
+        }
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #fdf6f4;
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid #e6cbc3;
+            flex-shrink: 0;
+        }
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 8px;
+            background-color: #c98f7f;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .qty-value {
+            min-width: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+            color: #4a3f3d;
+        }
+        .sold-out-label {
+            background-color: #e0e0e0;
+            color: #666;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 6px 10px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .summary-box {
+            background-color: #fdf6f4;
+            border: 1.5px solid #d9aea2;
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .summary-label {
+            font-weight: bold;
+            font-size: 15px;
+            color: #5c4d4a;
+        }
+        .summary-total {
+            font-size: 22px;
+            font-weight: 800;
+            color: #c98f7f;
+        }
+        .pickup-note {
+            background-color: #f4f8fb;
+            border: 1px solid #d0e2f2;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13.5px;
+            color: #2b579a;
+            margin-top: 8px;
+        }
+        .disclaimer-box {
+            background-color: #fcf6f4;
+            border: 1px solid #ebd5ce;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #6e5c58;
+            text-align: center;
+            margin-top: 16px;
+            line-height: 1.4;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            margin-top: 14px;
+            text-align: center;
+        }
+        .btn-wa { background-color: #25D366; }
+        .btn-clear { background-color: #b5a6a3; margin-top: 10px; padding: 10px; font-size: 14px; }
+        .cross-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13.5px;
+            color: #8a736e;
+            text-decoration: underline;
+        }
+        .loading-text {
+            text-align: center;
+            padding: 20px;
+            color: #8a736e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="brand-header">
+        <img src="logo.png" alt="העוגות של הודיה" class="brand-logo-clean">
+        <h1 class="brand-title">העוגות של הודיה</h1>
+        <div class="shabbat-badge">🥧 תפריט מתוקים לשבת</div>
+    </div>
+
+    <div class="form-group">
+        <label class="field-label" for="customerName">שם מלא:</label>
+        <input type="text" id="customerName" placeholder="הקלידו שם מלא" required>
+    </div>
+
+    <div class="form-group">
+        <label class="field-label" for="customerPhone">טלפון נייד:</label>
+        <input type="tel" id="customerPhone" placeholder="050-0000000" required>
+    </div>
+
+    <div class="form-group">
+        <label class="field-label" for="deliveryType">אופן קבלה (יום שישי):</label>
+        <select id="deliveryType" onchange="toggleDeliveryFields()">
+            <option value="איסוף עצמי (ניצן)">איסוף עצמי - מהיישוב ניצן</option>
+            <option value="משלוח (באר גנים)">משלוח - לבאר גנים בלבד</option>
+        </select>
+
+        <div class="pickup-note" id="pickupNote">
+            📍 האיסוף מתבצע מהיישוב <strong>ניצן</strong> (כתובת מדויקת תישלח לאחר אישור ההזמנה).
+        </div>
+    </div>
+
+    <div class="form-group hidden" id="addressGroup">
+        <label class="field-label" for="deliveryAddress">כתובת למשלוח בבאר גנים:</label>
+        <input type="text" id="deliveryAddress" placeholder="רחוב ומספר בית בבאר גנים">
+    </div>
+
+    <div class="form-group">
+        <label class="field-label">בחרו מהתפריט השבועי:</label>
+        <div class="menu-list" id="menuList">
+            <div class="loading-text">טוען את תפריט השבת והמלאי העדכני... 🧁</div>
+        </div>
+    </div>
+
+    <div class="summary-box">
+        <span class="summary-label">סה״כ לתשלום:</span>
+        <span class="summary-total" id="totalPriceDisplay">0 ₪</span>
+    </div>
+
+    <div class="form-group" style="margin-top: 16px;">
+        <label class="field-label" for="orderNotes">הערות נוספות (לא חובה):</label>
+        <textarea id="orderNotes" rows="2" placeholder="הערות להזמנה..."></textarea>
+    </div>
+
+    <div class="disclaimer-box">
+        שימו לב: המלאי מוגבל! שליחת ההזמנה מעדכנת את המלאי ושולחת אליי פירוט לוואטסאפ לאישור סופי ותיאום.
+    </div>
+
+    <button type="button" class="btn btn-wa" id="submitBtn" onclick="sendShabbatOrder()">שליחת הזמנת שבת בוואטסאפ 📲</button>
+    <button type="button" class="btn btn-clear" onclick="clearShabbatForm()">נקה טופס</button>
+
+    <a href="index.html" class="cross-link">🎂 מחפשים עוגה מעוצבת בהתאמה אישית? לחצו כאן</a>
+</div>
+<script>
+    const MY_PHONE = '972546686383';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6GaHDahh5mXtnuSixNCtO3kBZjg5UW_fplv_0uANzJAEV1--1S4d6u6KUM3Scka72/exec';
+
+    let SHABBAT_MENU = [];
+    let cart = {};
+
+   
+    async function loadMenuFromGoogle() {
+        const list = document.getElementById('menuList');
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'GET',
+                redirect: 'follow'
+            });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            SHABBAT_MENU = await response.json();
+            renderMenu();
+        } catch (error) {
+            list.innerHTML = '<div class="loading-text" style="color:#d65a62;">שגיאה בטעינת התפריט: ' + error.message + '</div>';
+        }
+    }
+
+
+
+    function renderMenu() {
+        const list = document.getElementById('menuList');
+        list.innerHTML = '';
+
+        SHABBAT_MENU.forEach(item => {
+            const stock = Number(item.stock) || 0;
+            const price = Number(item.price) || 0;
+            const qty = cart[item.id] || 0;
+            const isSoldOut = stock <= 0;
+
+            const card = document.createElement('div');
+            card.className = 'menu-item' + (qty > 0 ? ' has-qty' : '') + (isSoldOut ? ' sold-out' : '');
+
+            const thumbBox = document.createElement('div');
+            thumbBox.className = 'item-thumb';
+            if (item.image) {
+                const img = document.createElement('img');
+                img.src = item.image;
+                img.alt = item.name;
+                img.loading = 'lazy';
+                img.onerror = function() { thumbBox.innerHTML = '🥧'; };
+                thumbBox.appendChild(img);
+            } else {
+                thumbBox.textContent = '🥧';
+            }
+            card.appendChild(thumbBox);
+
+            const info = document.createElement('div');
+            info.className = 'item-info';
+
+            const title = document.createElement('div');
+            title.className = 'item-title';
+            title.textContent = item.name;
+
+            const meta = document.createElement('div');
+            meta.className = 'item-meta';
+
+            const priceEl = document.createElement('span');
+            priceEl.className = 'item-price';
+            priceEl.textContent = price + ' ₪';
+
+            const kosherEl = document.createElement('span');
+            kosherEl.className = 'tag-kosher ' + (item.kosher === 'חלבי' ? 'tag-dairy' : 'tag-parve');
+            kosherEl.textContent = item.kosher;
+
+            meta.appendChild(priceEl);
+            meta.appendChild(kosherEl);
+
+            if (!isSoldOut && stock <= 3) {
+                const stockEl = document.createElement('span');
+                stockEl.className = 'item-stock low';
+                stockEl.textContent = 'נותרו ' + stock + ' אחרונים!';
+                meta.appendChild(stockEl);
+            }
+
+            info.appendChild(title);
+            info.appendChild(meta);
+            card.appendChild(info);
+
+            if (isSoldOut) {
+                const soldOutBadge = document.createElement('span');
+                soldOutBadge.className = 'sold-out-label';
+                soldOutBadge.textContent = 'אזל מהמלאי';
+                card.appendChild(soldOutBadge);
+            } else {
+                const controls = document.createElement('div');
+                controls.className = 'qty-controls';
+
+                const btnMinus = document.createElement('button');
+                btnMinus.type = 'button';
+                btnMinus.className = 'qty-btn';
+                btnMinus.textContent = '-';
+                btnMinus.disabled = qty <= 0;
+                btnMinus.onclick = () => updateQty(item.id, -1);
+
+                const valSpan = document.createElement('span');
+                valSpan.className = 'qty-value';
+                valSpan.textContent = qty;
+
+                const btnPlus = document.createElement('button');
+                btnPlus.type = 'button';
+                btnPlus.className = 'qty-btn';
+                btnPlus.textContent = '+';
+                btnPlus.disabled = qty >= stock;
+                btnPlus.onclick = () => updateQty(item.id, 1);
+
+                controls.appendChild(btnMinus);
+                controls.appendChild(valSpan);
+                controls.appendChild(btnPlus);
+                card.appendChild(controls);
+            }
+
+            list.appendChild(card);
+        });
+
+        updateTotal();
+    }
+    function updateQty(itemId, delta) {
+        const item = SHABBAT_MENU.find(i => i.id === itemId);
+        if (!item) return;
+        const stock = Number(item.stock) || 0;
+        const current = cart[itemId] || 0;
+        const next = Math.max(0, Math.min(stock, current + delta));
+        if (next === 0) delete cart[itemId];
+        else cart[itemId] = next;
+        renderMenu();
+    }
+
+    function updateTotal() {
+        let total = 0;
+        SHABBAT_MENU.forEach(item => {
+            const qty = cart[item.id] || 0;
+            total += qty * (Number(item.price) || 0);
+        });
+        document.getElementById('totalPriceDisplay').textContent = total + ' ₪';
+    }
+
+    function toggleDeliveryFields() {
+        const val = document.getElementById('deliveryType').value;
+        const isDelivery = val.includes('משלוח');
+        document.getElementById('addressGroup').classList.toggle('hidden', !isDelivery);
+        document.getElementById('pickupNote').classList.toggle('hidden', isDelivery);
+    }
+
+    async function sendShabbatOrder() {
+        const name = document.getElementById('customerName').value.trim();
+        const phone = document.getElementById('customerPhone').value.trim();
+        const deliveryType = document.getElementById('deliveryType').value;
+        const isDelivery = deliveryType.includes('משלוח');
+        const address = document.getElementById('deliveryAddress').value.trim();
+        const notes = document.getElementById('orderNotes').value.trim();
+
+        if (!name || !phone) { alert('נא למלא שם מלא ומספר טלפון.'); return; }
+        if (isDelivery && !address) { alert('נא למלא כתובת למשלוח בבאר גנים.'); return; }
+
+        let orderedItems = [];
+        let total = 0;
+        SHABBAT_MENU.forEach(item => {
+            const qty = cart[item.id] || 0;
+            if (qty > 0) {
+                const sub = qty * (Number(item.price) || 0);
+                total += sub;
+                orderedItems.push('• ' + item.name + ' × ' + qty + ' (' + sub + ' ₪)');
+            }
+        });
+
+        if (orderedItems.length === 0) { alert('נא לבחור לפחות פריט אחד מהתפריט.'); return; }
+
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'שומר הזמנה ומעדכן מלאי... ⏳';
+
+        const deliveryFull = isDelivery ? 'משלוח לבאר גנים: ' + address : 'איסוף עצמי (ניצן)';
+        const orderPayload = {
+            customerName: name,
+            customerPhone: phone,
+            deliveryInfo: deliveryFull,
+            total: total,
+            notes: notes,
+            cart: cart
+        };
+
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(orderPayload)
+            });
+        } catch (e) {}
+
+        let text = '*🥧 הזמנת מתוקים לשבת - העוגות של הודיה 🥧*\n\n';
+        text += '*שם:* ' + name + ' (' + phone + ')\n';
+        text += '*אופן קבלה:* ' + deliveryFull + '\n\n';
+        text += '*פירוט ההזמנה:*\n' + orderedItems.join('\n') + '\n\n';
+        text += '*סה״כ לתשלום:* ' + total + ' ₪\n';
+        if (notes) text += '*הערות:* ' + notes + '\n';
+
+        const encodedText = encodeURIComponent(text.trim());
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile) window.location.href = 'whatsapp://send?phone=' + MY_PHONE + '&text=' + encodedText;
+        else window.open('https://wa.me' + MY_PHONE + '?text=' + encodedText, '_blank');
+
+        btn.disabled = false;
+        btn.textContent = 'שליחת הזמנת שבת בוואטסאפ 📲';
+        cart = {};
+        setTimeout(loadMenuFromGoogle, 1500);
+    }
+
+    function clearShabbatForm() {
+        if (confirm('לנקות את הטופס?')) {
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('deliveryAddress').value = '';
+            document.getElementById('orderNotes').value = '';
+            document.getElementById('deliveryType').value = 'איסוף עצמי (ניצן)';
+            cart = {};
+            toggleDeliveryFields();
+            renderMenu();
+        }
+    }
+
+    loadMenuFromGoogle();
+</script>
+</body>
+</html>
