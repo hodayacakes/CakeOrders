@@ -355,7 +355,29 @@
     let SHABBAT_MENU = [];
     let cart = {};
 
-   
+
+
+    function handleGoogleMenuData(data) {
+        SHABBAT_MENU = data;
+        renderMenu();
+    }
+
+    function loadMenuFromGoogle() {
+        const oldScript = document.getElementById('googleJsonpScript');
+        if (oldScript) oldScript.remove();
+
+        const script = document.createElement('script');
+        script.id = 'googleJsonpScript';
+        script.src = GOOGLE_SCRIPT_URL + '?callback=handleGoogleMenuData&t=' + Date.now();
+        script.onerror = function() {
+            document.getElementById('menuList').innerHTML = 
+                '<div class="loading-text" style="color:#d65a62;">שגיאה בחיבור לגוגל. ודאו שפרסמתם גרסה חדשה.</div>';
+        };
+        document.body.appendChild(script);
+    }
+
+
+   /*
     async function loadMenuFromGoogle() {
         const list = document.getElementById('menuList');
         try {
@@ -370,7 +392,7 @@
             list.innerHTML = '<div class="loading-text" style="color:#d65a62;">שגיאה בטעינת התפריט: ' + error.message + '</div>';
         }
     }
-
+*/
 
 
     function renderMenu() {
