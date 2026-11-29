@@ -69,7 +69,7 @@ const CAKES_CATALOG = [
         title: "עוגת גן A4",
         coverImage: "cakes/gan-a4.jpg",
         dimensions: "גודל A4",
-        guests: "20-24",
+        guests: "30-35",
         guestsText: "כולל דף סוכר ועיצוב אישי",
         type: "standard",
         items: [
@@ -78,10 +78,10 @@ const CAKES_CATALOG = [
     },
     {
         id: "gan-a3",
-        title: "עוגת גן A3",
+        title: "עוגת גן ענקית A3",
         coverImage: "cakes/gan-a3.jpg",
         dimensions: "גודל A3",
-        guests: "25-30",
+        guests: "40-48",
         guestsText: "כולל דף סוכר ועיצוב אישי",
         type: "standard",
         items: [
