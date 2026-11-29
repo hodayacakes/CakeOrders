@@ -703,35 +703,7 @@
     <div class="brand-header">
         <img src="logo.png" alt="העוגות של הודיה" class="brand-logo-clean">
         <h1 class="brand-title">העוגות של הודיה</h1>
-        <p class="subtitle">איזו עוגה הייתם רוצים להזמין</p>
-    </div>
-
-    <div class="form-group">
-        <label class="field-label" for="customerName">שם מלא:</label>
-        <input type="text" id="customerName" required>
-    </div>
-
-    <div class="row">
-        <div class="form-group">
-            <label class="field-label" for="orderDate">תאריך מבוקש:</label>
-            <input type="date" id="orderDate" required>
-        </div>
-        <div class="form-group">
-            <label class="field-label" for="orderTime">שעה (לא חובה):</label>
-            <input type="time" id="orderTime">
-        </div>
-    </div>
-    <div class="form-group">
-        <label class="field-label" for="deliveryType">אופן קבלה:</label>
-        <select id="deliveryType" onchange="toggleAddress()">
-            <option value="איסוף עצמי">איסוף עצמי</option>
-            <option value="משלוח">משלוח</option>
-        </select>
-    </div>
-
-    <div class="form-group hidden" id="addressGroup">
-        <label class="field-label" for="deliveryAddress">כתובת למשלוח:</label>
-        <input type="text" id="deliveryAddress" placeholder="רחוב, מספר בית, עיר">
+        <p class="subtitle">איזו עוגה הייתם רוצים להזמין?</p>
     </div>
 
     <div class="form-group">
@@ -753,11 +725,11 @@
             </div>
         </div>
     </div>
-
     <div class="form-group hidden" id="shortbreadGroup">
         <label class="field-label" for="shortbreadDetails">תוכן הבצק הפריך (צורה, מספר, אות, קישוטים):</label>
         <textarea id="shortbreadDetails" placeholder="לדוגמה: ספרה 30, שוקולדים, פירות, מקרונים..."></textarea>
     </div>
+
     <div class="form-group hidden" id="customCakeGroup">
         <label class="field-label" for="customCakeText">פירוט סוג העוגה:</label>
         <input type="text" id="customCakeText" placeholder="הקלידו כאן את סוג העוגה או המאפה">
@@ -794,11 +766,11 @@
             </div>
         </div>
     </div>
-
     <div class="form-group">
         <label class="field-label" for="allergies">רגישויות / אלרגיות (לא חובה):</label>
         <input type="text" id="allergies" placeholder="לדוגמה: ללא גלוטן, אגוזים, לקטוז...">
     </div>
+
     <div class="form-group">
         <label class="field-label" for="cakeText">כיתוב על העוגה (לא חובה):</label>
         <input type="text" id="cakeText">
@@ -812,6 +784,36 @@
     <div class="form-group">
         <label class="field-label" for="orderNotes">הערות ודגשים (לא חובה):</label>
         <textarea id="orderNotes"></textarea>
+    </div>
+
+    <hr style="border: 0; border-top: 1.5px solid #eedcd7; margin: 22px 0;">
+
+    <div class="form-group">
+        <label class="field-label" for="customerName">שם מלא:</label>
+        <input type="text" id="customerName" required>
+    </div>
+
+    <div class="row">
+        <div class="form-group">
+            <label class="field-label" for="orderDate">תאריך מבוקש:</label>
+            <input type="date" id="orderDate" required>
+        </div>
+        <div class="form-group">
+            <label class="field-label" for="orderTime">שעה (לא חובה):</label>
+            <input type="time" id="orderTime">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="field-label" for="deliveryType">אופן קבלה:</label>
+        <select id="deliveryType" onchange="toggleAddress()">
+            <option value="איסוף עצמי">איסוף עצמי</option>
+            <option value="משלוח">משלוח</option>
+        </select>
+    </div>
+
+    <div class="form-group hidden" id="addressGroup">
+        <label class="field-label" for="deliveryAddress">כתובת למשלוח:</label>
+        <input type="text" id="deliveryAddress" placeholder="רחוב, מספר בית, עיר">
     </div>
 
     <div class="disclaimer-box">
@@ -922,7 +924,7 @@
         }
         openGalleryModal(cat);
     }
-               function openGalleryModal(cat) {
+    function openGalleryModal(cat) {
         document.getElementById('modalCategoryTitle').textContent = cat.title + ' - בחרו דגם';
         const grid = document.getElementById('modalGalleryGrid');
         grid.innerHTML = '';
@@ -1173,15 +1175,15 @@
 
         if (!dateLine || !dateLine.includes('/')) { alert('לא זוהה תאריך תקין בהודעה.'); return null; }
         const partsBySpace = dateLine.split(' ');
-        const dParts = partsBySpace.split('/');
+        const dParts = partsBySpace[0].split('/');
         if (dParts.length !== 3) { alert('פורמט תאריך לא תקין בהודעה.'); return null; }
-        const day = dParts.padStart(2, '0'), month = dParts.padStart(2, '0'), year = dParts;
+        const day = dParts[0].padStart(2, '0'), month = dParts[1].padStart(2, '0'), year = dParts[2];
         let timeStr = '';
         partsBySpace.forEach(t => { if (t.includes(':')) timeStr = t; });
 
         const isoDate = year + '-' + month + '-' + day;
         const cleanDate = year + month + day;
-        const cakeShort = cakeLine ? ' - ' + cakeLine.split(' (').trim() : '';
+        const cakeShort = cakeLine ? ' - ' + cakeLine.split(' (')[0].trim() : '';
         return { isoDate, cleanDate, timeStr, title: 'הזמנה: ' + customerName + cakeShort, location, cleanRaw };
     }
 
@@ -1191,7 +1193,7 @@
         let dtStart = '', dtEnd = '';
         if (info.timeStr) {
             const tParts = info.timeStr.split(':');
-            const hh = tParts.padStart(2, '0'), mm = tParts.padStart(2, '0');
+            const hh = tParts[0].padStart(2, '0'), mm = tParts[1].padStart(2, '0');
             dtStart = 'DTSTART:' + info.cleanDate + 'T' + hh + mm + '00';
             const endObj = new Date(new Date(info.isoDate + 'T' + hh + ':' + mm + ':00').getTime() + 3600000);
             dtEnd = 'DTEND:' + endObj.getFullYear() + String(endObj.getMonth() + 1).padStart(2, '0') +
